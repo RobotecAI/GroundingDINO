@@ -1,0 +1,40 @@
+[project]
+name = "groundingdino"
+version = "0.1.0"
+description = "open-set object detector"
+license-files = ["LICENSE"]
+authors = [
+    { name = "International Digital Economy Academy, Shilong Liu" }
+]
+dependencies = [
+    "torch",
+    "torchvision",
+    "transformers",
+    "addict",
+    "yapf",
+    "timm",
+    "numpy",
+    "opencv-python",
+    "supervision>=0.22.0",
+    "pycocotools"
+]
+
+[project.urls]
+Homepage = "https://github.com/IDEA-Research/GroundingDINO"
+
+[build-system]
+requires = [
+    "setuptools>=70",
+    "wheel",
+    "torch",
+    "torchvision"
+]
+build-backend = "setuptools.build_meta"
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu121" }
+torchvision = { index = "pytorch-cu121" }
